@@ -1,6 +1,25 @@
 @import "tailwindcss";
 
 @theme {
+  /* Landing page colors */
+  --color-lp-surface: #f7f9fb;
+  --color-lp-on-surface: #191c1e;
+  --color-lp-on-surface-variant: #43474f;
+  --color-lp-primary: #001e40;
+  --color-lp-primary-container: #003366;
+  --color-lp-on-primary-container: #799dd6;
+  --color-lp-secondary: #00658d;
+  --color-lp-secondary-container: #41befd;
+  --color-lp-outline-variant: #c3c6d1;
+  --color-lp-surface-container-low: #f2f4f6;
+  --color-lp-surface-container: #eceef0;
+  --color-lp-surface-container-high: #e6e8ea;
+  --color-lp-surface-container-lowest: #ffffff;
+
+  /* Fonts */
+  --font-headline: var(--font-headline), "Manrope", system-ui, sans-serif;
+  --font-body: var(--font-body), "Inter", system-ui, sans-serif;
+
   /* Colors */
   --color-background: #ffffff;
   --color-foreground: #0a0a0a;
@@ -38,26 +57,24 @@
   --font-mono: "JetBrains Mono", "Fira Code", monospace;
 }
 
-/* Dark mode */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-background: #0a0a0a;
-    --color-foreground: #fafafa;
-    --color-card: #171717;
-    --color-card-foreground: #fafafa;
-    --color-popover: #171717;
-    --color-popover-foreground: #fafafa;
-    --color-primary: #3b82f6;
-    --color-primary-foreground: #ffffff;
-    --color-secondary: #27272a;
-    --color-secondary-foreground: #fafafa;
-    --color-muted: #27272a;
-    --color-muted-foreground: #a1a1aa;
-    --color-accent: #27272a;
-    --color-accent-foreground: #fafafa;
-    --color-border: #27272a;
-    --color-input: #27272a;
-  }
+/* Dark mode — activated via .dark class on <html> */
+.dark {
+  --color-background: #0a0a0a;
+  --color-foreground: #fafafa;
+  --color-card: #171717;
+  --color-card-foreground: #fafafa;
+  --color-popover: #171717;
+  --color-popover-foreground: #fafafa;
+  --color-primary: #3b82f6;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #27272a;
+  --color-secondary-foreground: #fafafa;
+  --color-muted: #27272a;
+  --color-muted-foreground: #a1a1aa;
+  --color-accent: #27272a;
+  --color-accent-foreground: #fafafa;
+  --color-border: #27272a;
+  --color-input: #27272a;
 }
 
 /* Base */

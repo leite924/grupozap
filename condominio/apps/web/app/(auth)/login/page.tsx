@@ -34,12 +34,10 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="bg-card rounded-2xl shadow-xl border border-border p-8">
-      <h2 className="text-xl font-semibold text-foreground mb-6">Entrar na sua conta</h2>
-
-      <form onSubmit={handleSubmit} className="space-y-4">
+    <div>
+      <form onSubmit={handleSubmit} className="space-y-5">
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-foreground mb-1.5">
+          <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1.5">
             E-mail
           </label>
           <input
@@ -49,16 +47,16 @@ export default function LoginPage() {
             onChange={(e) => setEmail(e.target.value)}
             required
             placeholder="seu@email.com"
-            className="w-full h-11 rounded-lg border border-input bg-background px-3 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+            className="w-full h-11 rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
           />
         </div>
 
         <div>
           <div className="flex items-center justify-between mb-1.5">
-            <label htmlFor="password" className="block text-sm font-medium text-foreground">
+            <label htmlFor="password" className="block text-sm font-medium text-gray-700">
               Senha
             </label>
-            <a href="/recuperar-senha" className="text-xs text-primary hover:underline">
+            <a href="/recuperar-senha" className="text-xs text-blue-600 hover:underline">
               Esqueceu a senha?
             </a>
           </div>
@@ -69,7 +67,7 @@ export default function LoginPage() {
             onChange={(e) => setPassword(e.target.value)}
             required
             placeholder="••••••••"
-            className="w-full h-11 rounded-lg border border-input bg-background px-3 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+            className="w-full h-11 rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
           />
         </div>
 
@@ -82,7 +80,7 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full h-11 rounded-lg bg-primary text-white font-semibold text-sm hover:bg-primary/90 transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          className="w-full h-11 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         >
           {loading && (
             <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
@@ -94,7 +92,7 @@ export default function LoginPage() {
         </button>
       </form>
 
-      <p className="text-center text-xs text-muted-foreground mt-6">
+      <p className="text-center text-xs text-gray-400 mt-8">
         Primeiro acesso? Entre em contato com o seu síndico ou administradora.
       </p>
     </div>

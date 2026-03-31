@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { createClient } from '@condoos/supabase/client'
 import { useRouter } from 'next/navigation'
+import { ThemeToggle } from './theme-toggle'
 import {
   LogOut,
   LayoutDashboard,
@@ -146,6 +147,11 @@ export function PanelSidebar({
           )
         })}
       </nav>
+
+      {/* Theme toggle */}
+      <div className="px-3 pb-2">
+        <ThemeToggle />
+      </div>
 
       {/* User footer */}
       <div className="border-t border-border p-4">

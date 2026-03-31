@@ -25,7 +25,12 @@ export async function middleware(request: NextRequest) {
   const { supabaseResponse, user } = await updateSession(request)
   const path = request.nextUrl.pathname
 
-  // Allow public routes
+  // Landing page: allow everyone (logged-in users handled by page.tsx)
+  if (path === '/') {
+    return supabaseResponse
+  }
+
+  // Public routes: redirect logged-in users to their dashboard
   if (publicRoutes.some((r) => path.startsWith(r))) {
     if (user) {
       const role = user.user_metadata?.role as string
