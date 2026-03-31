@@ -1,0 +1,9 @@
+{
+  "name": "@condoos/config",
+  "version": "1.0.0",
+  "private": true,
+  "exports": {
+    "./tsconfig/base": "./tsconfig/base.json",
+    "./tsconfig/nextjs": "./tsconfig/nextjs.json"
+  }
+}

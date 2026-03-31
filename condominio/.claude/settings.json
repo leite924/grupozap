@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Read(//c/Users/Henrique/AppData/Local/Temp/claude/**)",
+      "Bash(ls /c/Users/Henrique/condominio/apps/web/.env*)",
+      "Bash(curl -s -X POST \"https://oqlphdnspeeaslikkihb.supabase.co/auth/v1/admin/users\" -H \"Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9xbHBoZG5zcGVlYXNsaWtraWhiIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3NDkzMjE0OSwiZXhwIjoyMDkwNTA4MTQ5fQ.-fBg2TXm_N8vPXHINkw7epGNReC2rR3EA_eRPBnysbo\" -H \"Content-Type: application/json\" -d '{\"\"email\"\":\"\"sindico@teste.com\"\",\"\"password\"\":\"\"Teste@123\"\",\"\"email_confirm\"\":true,\"\"user_metadata\"\":{\"\"role\"\":\"\"sindico\"\",\"\"condominio_id\"\":\"\"00000000-0000-0000-0000-000000000001\"\",\"\"nome\"\":\"\"Carlos Oliveira\"\"}}')",
+      "Bash(curl -s -X POST \"https://oqlphdnspeeaslikkihb.supabase.co/auth/v1/admin/users\" -H \"Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9xbHBoZG5zcGVlYXNsaWtraWhiIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3NDkzMjE0OSwiZXhwIjoyMDkwNTA4MTQ5fQ.-fBg2TXm_N8vPXHINkw7epGNReC2rR3EA_eRPBnysbo\" -H \"apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9xbHBoZG5zcGVlYXNsaWtraWhiIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3NDkzMjE0OSwiZXhwIjoyMDkwNTA4MTQ5fQ.-fBg2TXm_N8vPXHINkw7epGNReC2rR3EA_eRPBnysbo\" -H \"Content-Type: application/json\" -d '{\"\"email\"\":\"\"sindico@teste.com\"\",\"\"password\"\":\"\"Teste@123\"\",\"\"email_confirm\"\":true,\"\"user_metadata\"\":{\"\"role\"\":\"\"sindico\"\",\"\"condominio_id\"\":\"\"00000000-0000-0000-0000-000000000001\"\",\"\"nome\"\":\"\"Carlos Oliveira\"\"}}')"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@condoos/utils",
+  "version": "1.0.0",
+  "private": true,
+  "exports": {
+    "./formatters": "./src/formatters.ts",
+    "./validators": "./src/validators.ts",
+    "./dates": "./src/dates.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}
