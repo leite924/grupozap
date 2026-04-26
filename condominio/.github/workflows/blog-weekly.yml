@@ -1,0 +1,27 @@
+name: Blog — Publicação semanal
+
+on:
+  schedule:
+    # Toda segunda-feira às 09:00 UTC (06:00 horário de Brasília)
+    - cron: '0 9 * * 1'
+  workflow_dispatch: # permite acionar manualmente pela UI do GitHub
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run weekly publish
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          NEXT_PUBLIC_APP_URL: ${{ secrets.APP_URL }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: node scripts/blog-publicar-semanal.mjs

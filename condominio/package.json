@@ -15,7 +15,10 @@
     "db:generate": "supabase gen types typescript --local > packages/supabase/src/database.types.ts",
     "db:migrate": "supabase db push",
     "db:reset": "supabase db reset",
-    "db:seed": "supabase db reset --db-url $DATABASE_URL"
+    "db:seed": "supabase db reset --db-url $DATABASE_URL",
+    "seed:users": "node scripts/seed-users.mjs",
+    "seed:blog": "node scripts/seed-blog.mjs",
+    "blog:weekly": "node scripts/blog-publicar-semanal.mjs"
   },
   "devDependencies": {
     "turbo": "^2.3.3",

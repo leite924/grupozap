@@ -27,6 +27,10 @@ import {
   CreditCard,
   Headphones,
   Shield,
+  Clock,
+  IdCard,
+  Vote,
+  BarChart3,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -43,13 +47,18 @@ const NAV_ITEMS: Record<string, NavItem[]> = {
     { label: 'Chamados',       href: '/sindico/chamados',      icon: Wrench },
     { label: 'Moradores',      href: '/sindico/moradores',     icon: Users },
     { label: 'Reservas',       href: '/sindico/reservas',      icon: CalendarDays },
+    { label: 'Assembleias',    href: '/sindico/assembleias',   icon: Vote },
+    { label: 'Enquetes',       href: '/sindico/enquetes',      icon: BarChart3 },
     { label: 'Comunicados',    href: '/sindico/comunicados',   icon: Megaphone },
     { label: 'Documentos',     href: '/sindico/documentos',    icon: FolderOpen },
     { label: 'Prestadores',    href: '/sindico/prestadores',   icon: HardHat },
+    { label: 'Funcionários',   href: '/sindico/funcionarios',  icon: IdCard },
+    { label: 'Manutenção',     href: '/sindico/manutencao',    icon: Wrench },
     { label: 'Portaria',       href: '/sindico/portaria',      icon: DoorOpen },
     { label: 'Configurações',  href: '/sindico/configuracoes', icon: Settings },
   ],
   portaria: [
+    { label: 'Bater Ponto',        href: '/portaria/ponto',       icon: Clock },
     { label: 'Controle de Acesso', href: '/portaria/acesso',      icon: DoorOpen },
     { label: 'Visitantes',         href: '/portaria/visitantes',  icon: UserCheck },
     { label: 'Encomendas',         href: '/portaria/encomendas',  icon: Package },
@@ -83,6 +92,7 @@ interface PanelSidebarProps {
   condominioNome: string
   avatarInitials: string
   primaryColor: string
+  switcher?: React.ReactNode
 }
 
 export function PanelSidebar({
@@ -92,6 +102,7 @@ export function PanelSidebar({
   condominioNome,
   avatarInitials,
   primaryColor,
+  switcher,
 }: PanelSidebarProps) {
   const pathname = usePathname()
   const router = useRouter()
@@ -119,10 +130,19 @@ export function PanelSidebar({
         </div>
       </div>
 
-      {/* Condomínio info */}
+      {/* Condomínio info / switcher */}
       <div className="px-4 py-3 border-b border-border">
-        <p className="text-xs text-muted-foreground">Condomínio</p>
-        <p className="text-sm font-medium text-foreground truncate">{condominioNome}</p>
+        {switcher ? (
+          <>
+            <p className="text-xs text-muted-foreground mb-1.5">Condomínio ativo</p>
+            {switcher}
+          </>
+        ) : (
+          <>
+            <p className="text-xs text-muted-foreground">Condomínio</p>
+            <p className="text-sm font-medium text-foreground truncate">{condominioNome}</p>
+          </>
+        )}
       </div>
 
       {/* Navigation */}

@@ -1,14 +1,16 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { updateSession } from '@condoos/supabase/middleware'
 
-const publicRoutes = ['/login', '/cadastro', '/recuperar-senha']
+const publicRoutes = ['/login', '/cadastro', '/recuperar-senha', '/convite']
 
 const roleRoutes: Record<string, string[]> = {
   sindico: ['/sindico'],
   porteiro: ['/portaria'],
   morador: ['/morador'],
   prestador: ['/prestador'],
-  admin: ['/admin'],
+  // Admin (administradora) opera N condomínios — pode acessar /admin (gestão multi-condo)
+  // e /sindico (operação do condomínio ativo)
+  admin: ['/admin', '/sindico'],
   superadmin: ['/superadmin', '/admin', '/sindico'],
 }
 
@@ -17,7 +19,7 @@ const roleHome: Record<string, string> = {
   porteiro: '/portaria/acesso',
   morador: '/morador/inicio',
   prestador: '/prestador/chamados',
-  admin: '/admin/dashboard',
+  admin: '/admin/condominios',
   superadmin: '/superadmin/condominios',
 }
 

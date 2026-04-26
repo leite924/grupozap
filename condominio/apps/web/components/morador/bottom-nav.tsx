@@ -2,15 +2,15 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Home, DollarSign, Wrench, CalendarDays, MoreHorizontal } from 'lucide-react'
+import { Home, DollarSign, Wrench, ShoppingBag, MoreHorizontal } from 'lucide-react'
 import { type LucideIcon } from 'lucide-react'
 
 const items: { label: string; href: string; icon: LucideIcon }[] = [
-  { label: 'Início',   href: '/morador/inicio',    icon: Home },
-  { label: 'Boleto',   href: '/morador/boleto',    icon: DollarSign },
-  { label: 'Chamados', href: '/morador/chamados',  icon: Wrench },
-  { label: 'Reservas', href: '/morador/reservas',  icon: CalendarDays },
-  { label: 'Mais',     href: '/morador/visitantes',icon: MoreHorizontal },
+  { label: 'Início',       href: '/morador/inicio',        icon: Home },
+  { label: 'Boleto',       href: '/morador/boleto',        icon: DollarSign },
+  { label: 'Chamados',     href: '/morador/chamados',      icon: Wrench },
+  { label: 'Mural',        href: '/morador/classificados', icon: ShoppingBag },
+  { label: 'Mais',         href: '/morador/mais',          icon: MoreHorizontal },
 ]
 
 export function MoradorBottomNav() {

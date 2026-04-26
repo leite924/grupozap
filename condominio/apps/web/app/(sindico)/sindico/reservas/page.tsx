@@ -1,6 +1,7 @@
 import { createClient } from '@condoos/supabase/server'
 import { PageHeader } from '@/components/shared/page-header'
 import { formatDateTime } from '@condoos/utils/dates'
+import { ReservaActions } from '@/components/sindico/reservas-actions'
 
 export const metadata = { title: 'Reservas — Síndico' }
 
@@ -113,10 +114,7 @@ export default async function ReservasPage() {
                   </td>
                   <td className="px-6 py-4 text-right">
                     {r.status === 'pendente' && (
-                      <div className="flex gap-2 justify-end">
-                        <button className="text-xs px-3 py-1 rounded bg-green-600 text-white hover:bg-green-700 transition">Aprovar</button>
-                        <button className="text-xs px-3 py-1 rounded bg-red-500 text-white hover:bg-red-600 transition">Recusar</button>
-                      </div>
+                      <ReservaActions reservaId={r.id} aprovadorId={user.id} />
                     )}
                   </td>
                 </tr>
